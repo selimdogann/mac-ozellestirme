@@ -1,0 +1,13 @@
+# Derleme çıktıları
+build/
+.build/
+.swiftpm/
+*.app
+
+# macOS
+.DS_Store
+
+# Gizli bilgiler
+.env
+*.pem
+*.p12
