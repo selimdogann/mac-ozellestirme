@@ -8,7 +8,7 @@ Claude planının (Pro / Max / Team …) **5 saatlik** ve **haftalık** kullanı
 - Hesabın gerçek değeri: VS Code, terminal ya da claude.ai fark etmez, dakikada bir yenilenir
 - Tarayıcı çerezi kullanılmaz: Claude Code'un Anahtar Zinciri'ndeki kendi girişi okunur
 
-> Ekran görüntüsü: _eklenecek_
+<img src="docs/ekran.png" alt="LimitBar paneli: 5 saatlik ve haftalık limit" width="370">
 
 ## Nasıl çalışır
 
