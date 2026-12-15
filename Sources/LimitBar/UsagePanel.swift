@@ -50,6 +50,9 @@ struct UsagePanel: View {
     }
 
     private func relative(_ date: Date) -> String {
+        // RelativeDateTimeFormatter 1 sn'den yakın tarihlere Türkçede "0 saniye sonra"
+        // diyor; saniye saniye değişen metin de gereksiz. 1 dk'nın altı "az önce".
+        if store.now.timeIntervalSince(date) < 60 { return "az önce" }
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = Locale(identifier: "tr_TR")
         formatter.unitsStyle = .full
