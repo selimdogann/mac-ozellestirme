@@ -30,8 +30,8 @@ Claude Code, status line komutuna her cevaptan sonra `rate_limits.five_hour` ve 
 Gerekenler: macOS 14+, Xcode Command Line Tools (`xcode-select --install`), `jq`.
 
 ```bash
-git clone https://github.com/selimdogann/limitbar.git
-cd limitbar
+git clone https://github.com/selimdogann/mac-ozellestirme.git
+cd mac-ozellestirme/limitbar
 ./scripts/install.sh
 ```
 

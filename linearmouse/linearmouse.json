@@ -1,0 +1,17 @@
+{
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
+  "schemes" : [
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb036",
+          "vendorID" : "0x46d"
+        }
+      },
+      "scrolling" : {
+        "reverse" : true
+      }
+    }
+  ]
+}

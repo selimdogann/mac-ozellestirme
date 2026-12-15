@@ -4,4 +4,14 @@ Kendi Mac'im için yaptığım küçük araçlar ve özelleştirmeler. Her biri 
 
 | Klasör | Ne yapar |
 |---|---|
-| _yakında_ | |
+| [`limitbar/`](limitbar) | Claude kullanım limitini (5 saatlik + haftalık) menü çubuğunda gösteren SwiftUI uygulaması |
+| [`linearmouse/`](linearmouse) | Faremde ters scroll (trackpad'e dokunmadan), menü çubuğu ikonu gizli |
+
+## Kullanım
+
+```bash
+git clone https://github.com/selimdogann/mac-ozellestirme.git
+cd mac-ozellestirme
+```
+
+Sonra istediğin klasördeki README'yi takip et. Her klasör kendi başına kurulabilir.
