@@ -1,29 +1,38 @@
 # LimitBar
 
-Claude planının (Pro / Max / Ultra) **5 saatlik** ve **haftalık** kullanım limitini macOS menü çubuğunda gösteren küçük bir SwiftUI uygulaması.
+Claude planının (Pro / Max / Team …) **5 saatlik** ve **haftalık** kullanım limitini macOS menü çubuğunda gösteren küçük bir SwiftUI uygulaması.
 
 - Menü çubuğunda 5 saatlik limitin yüzdesi (%80'de ⚠️, %95'te ⛔ ikonu)
 - Tıklayınca: iki limit için çubuk, sıfırlanma saati, son güncelleme zamanı
 - Dock'ta ikon yok, "Girişte başlat" seçeneği var
-- Oturum çerezi, gizli API yok: veri Claude Code'un resmi status line çıktısından gelir
+- Hesabın gerçek değeri: VS Code, terminal ya da claude.ai fark etmez, dakikada bir yenilenir
+- Tarayıcı çerezi kullanılmaz: Claude Code'un Anahtar Zinciri'ndeki kendi girişi okunur
 
 > Ekran görüntüsü: _eklenecek_
 
 ## Nasıl çalışır
 
+Veri iki kaynaktan gelir, panel hangisinin kullanıldığını yazar. İkisinden hangisi daha yeniyse o gösterilir.
+
 ```
-Claude Code ──(her cevapta status line JSON)──▶ scripts/statusline.sh
-                                                  │
-                                                  ▼
-                                    ~/.claude/limitbar.json
-                                                  │  (5 sn'de bir değişti mi?)
-                                                  ▼
-                                         LimitBar.app (menü çubuğu)
+1) Hesap (ana kaynak, dakikada bir)
+   Anahtar Zinciri: "Claude Code-credentials" ──token──▶ api.anthropic.com/api/oauth/usage
+                                                              │
+2) Yedek (terminalde Claude Code her cevap verdiğinde)        │
+   Claude Code ──status line JSON──▶ statusline.sh ──▶ ~/.claude/limitbar.json
+                                                              │
+                                                              ▼
+                                                  LimitBar.app (menü çubuğu)
 ```
 
-Claude Code, status line komutuna her cevaptan sonra `rate_limits.five_hour` ve `rate_limits.seven_day` alanlarını verir ([belge](https://code.claude.com/docs/en/statusline.md)). `statusline.sh` bunu bir JSON dosyasına yazar, uygulama da o dosyayı okur.
+**1) Hesap verisi.** Claude Code girişte token'ını macOS Anahtar Zinciri'ne kaydeder. LimitBar bu token'ı okur ve VS Code eklentisinin "Account & Usage" panelinin kullandığı `/api/oauth/usage` endpoint'ine sadece okuma amaçlı istek atar. Böylece VS Code'da, terminalde ya da claude.ai'de yaptığın tüm kullanım görünür.
 
-**Sınırlama:** Değer, Claude Code bir cevap verdiğinde güncellenir. Sadece claude.ai ya da masaüstü uygulamasında sohbet edersen gösterge, Claude Code'daki bir sonraki cevaba kadar eski kalır.
+- **Belgelenmemiş endpoint:** Anthropic değiştirirse bu kaynak çalışmaz, uygulama yedek kaynağa düşer ve panelde sebebini yazar.
+- **Token yenilenmez:** Süresi dolarsa LimitBar yenilemeye çalışmaz (yenilerse Claude Code'un girişi bozulabilir). Claude Code yenileyene kadar yedek kaynak kullanılır.
+- **Token hiçbir yere yazılmaz, loglanmaz;** sadece `api.anthropic.com`'a gider.
+- İlk açılışta macOS Anahtar Zinciri izni sorar: "Her Zaman İzin Ver". Uygulama ad-hoc imzalı olduğu için her yeniden derlemede bir kez daha sorar.
+
+**2) Status line dosyası.** Claude Code, status line komutuna her cevaptan sonra `rate_limits.five_hour` ve `rate_limits.seven_day` alanlarını verir ([belge](https://code.claude.com/docs/en/statusline.md)). `statusline.sh` bunu bir JSON dosyasına yazar. Bu sadece terminaldeki Claude Code'da çalışır; VS Code eklentisindeki kullanım dosyayı güncellemez. O yüzden yedek kaynak.
 
 ## Kurulum
 
@@ -48,7 +57,8 @@ Sadece derlemek için: `./scripts/build-app.sh` (çıktı `build/LimitBar.app`).
 |---|---|
 | `Sources/LimitBar/LimitBarApp.swift` | Uygulama girişi, `MenuBarExtra` ve menü çubuğu etiketi |
 | `Sources/LimitBar/UsageModel.swift` | JSON modeli, uyarı seviyeleri |
-| `Sources/LimitBar/UsageStore.swift` | Veri dosyasını okuyan ve izleyen katman |
+| `Sources/LimitBar/UsageStore.swift` | İki kaynağı izleyen, daha yeni olanı seçen katman |
+| `Sources/LimitBar/AccountUsageClient.swift` | Anahtar Zinciri'nden token okuyup hesap verisini çeken istemci |
 | `Sources/LimitBar/UsagePanel.swift` | Açılan panel ve "Girişte başlat" (`SMAppService`) |
 | `scripts/statusline.sh` | Claude Code → `~/.claude/limitbar.json` |
 
