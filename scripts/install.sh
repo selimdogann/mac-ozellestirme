@@ -20,7 +20,9 @@ chmod +x "$hook"
 
 settings="$HOME/.claude/settings.json"
 [ -f "$settings" ] || echo '{}' > "$settings"
-if jq -e '.statusLine' "$settings" >/dev/null; then
+if [ "$(jq -r '.statusLine.command // empty' "$settings")" = "$hook" ]; then
+  echo "statusLine zaten LimitBar'a ayarlı."
+elif jq -e '.statusLine' "$settings" >/dev/null; then
   echo "Uyarı: settings.json'da zaten bir statusLine var, değiştirmedim."
   echo "Elle eklemek için command alanını şu yap: $hook"
 else
