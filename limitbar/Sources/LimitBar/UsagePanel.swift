@@ -19,17 +19,25 @@ struct UsagePanel: View {
                 Text("Son güncelleme: \(relative(snapshot.updatedDate))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("Veri, Claude Code her cevap verdiğinde yenilenir.")
+                Text(store.source == .account
+                     ? "Kaynak: Claude hesabın (dakikada bir yenilenir)"
+                     : "Kaynak: terminaldeki Claude Code (sadece cevap verince yenilenir)")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("Henüz veri yok. Claude Code'da bir mesaj gönderince burada görünür.")
+                Text("Henüz veri yok. Claude Code'a giriş yapınca burada görünür.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if let error = store.errorMessage {
+            // Hesap verisi alınamıyorsa ve yedeğe düştüysek sebebini göster.
+            if store.source != .account, let error = store.accountError {
+                Text(error).font(.caption).foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let error = store.fileError {
                 Text(error).font(.caption).foregroundStyle(.red)
             }
 

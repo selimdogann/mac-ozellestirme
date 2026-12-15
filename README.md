@@ -7,6 +7,8 @@ Kendi Mac'im için yaptığım küçük araçlar ve özelleştirmeler. Her biri 
 | [`limitbar/`](limitbar) | Claude kullanım limitini (5 saatlik + haftalık) menü çubuğunda gösteren SwiftUI uygulaması |
 | [`linearmouse/`](linearmouse) | Faremde ters scroll (trackpad'e dokunmadan), menü çubuğu ikonu gizli |
 
+<img src="limitbar/docs/ekran.png" alt="LimitBar paneli" width="300">
+
 ## Kullanım
 
 ```bash
